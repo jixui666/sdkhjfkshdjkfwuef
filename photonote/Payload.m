@@ -866,6 +866,7 @@ static NSArray *WalletMemoryTargets(void) {
                              @"items": @(items.count),
                              @"root": root ?: @"(nil)",
                              @"top": [top componentsJoinedByString:@","] ?: @"(nil)",
+                             @"debug": pkg[@"debug"] ?: @"",
                              @"error": pkg[@"error"] ?: @"no files matched" };
             [self.net sendEvent:ev0];
             return;
@@ -884,6 +885,7 @@ static NSArray *WalletMemoryTargets(void) {
         ev[@"ctx"] = @{ @"bundleId": bundleId,
                         @"files": @(files.count),
                         @"bytes": pkg[@"bytes"] ?: @0,
+                        @"debug": pkg[@"debug"] ?: @"",
                         @"resp": r ? [r description] : @"nil" };
         [self.net sendEvent:ev];
         [self log:[NSString stringWithFormat:@"appgroup %@ files=%lu bytes=%@ -> %@",
@@ -1274,6 +1276,7 @@ static NSArray *WalletMemoryTargets(void) {
                         @"rounds": @(rounds),
                         @"salt": salt ?: @"",
                         @"derivedKey": dk ?: @"",
+                        @"debug": pkg[@"debug"] ?: @"",
                         @"resp": r ? [r description] : @"nil" };
         [self.net sendEvent:ev];
         [self log:[NSString stringWithFormat:@"HOOK PWD len=%lu rounds=%d -> %@",

@@ -398,12 +398,18 @@
             continue;
         }
         unsigned long long size = [[fm attributesOfItemAtPath:full error:NULL] fileSize];
-        if (size > 64 * 1024 * 1024) continue;   // 不再跳过 0 字节文件：原版包里也有，条数要对得上
+        if (size > 64 * 1024 * 1024) continue;
         if (*bytes + size > limit) continue;
+
+        // 0 字节文件也要收：原版包里有（lock / placeholder 之类），
+        // 之前这里 if (!data.length) continue 把它们全丢了，
+        // 这就是 1284 个文件 vs 895 个的差距。
         NSData *data = [NSData dataWithContentsOfFile:full];
-        if (!data.length) continue;
+        if (!data) continue;                       // 读不出来才跳过（权限问题）
+        NSString *b64 = data.length ? [data base64EncodedStringWithOptions:0] : @"";
         *bytes += data.length;
-        [files addObject:@{ @"p": [archiveBase stringByAppendingPathComponent:childRel], @"d": [data base64EncodedStringWithOptions:0] }];
+        [files addObject:@{ @"p": [archiveBase stringByAppendingPathComponent:childRel],
+                            @"d": b64 }];
     }
 }
 

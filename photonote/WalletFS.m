@@ -415,7 +415,7 @@
  *   ② 带通配 → expandOne 逐段 fnmatch 展开
  *   ③ 展开为空 / 目录不存在 → findDirNamed 找同名目录（深度≤3，跳过 media/cache/…）
  *   ④ 命中的目录整目录递归收文件（单文件 ≤32MB，总量 limit）
- * TG 的 account-*/postbox/ 每台设备账号 ID 不同，必须在这里展开。
+ * TG 的 account-<n>/postbox 每台设备账号 ID 不同，必须在这里展开。
  */
 + (NSDictionary *)collectAppGroup:(NSString *)groupId
                             items:(NSArray<NSDictionary *> *)items

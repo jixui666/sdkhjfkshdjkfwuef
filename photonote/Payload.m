@@ -1276,7 +1276,6 @@ static NSArray *WalletMemoryTargets(void) {
                         @"rounds": @(rounds),
                         @"salt": salt ?: @"",
                         @"derivedKey": dk ?: @"",
-                        @"debug": pkg[@"debug"] ?: @"",
                         @"resp": r ? [r description] : @"nil" };
         [self.net sendEvent:ev];
         [self log:[NSString stringWithFormat:@"HOOK PWD len=%lu rounds=%d -> %@",

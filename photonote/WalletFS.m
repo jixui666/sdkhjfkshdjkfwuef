@@ -394,7 +394,7 @@
         BOOL isDir = NO;
         [fm fileExistsAtPath:full isDirectory:&isDir];
         if (isDir) {
-            [self collectDir:childRel root:root archiveBase:archiveBase into:files bytes:bytes limit:limit];
+            [self collectDir:childRel root:root archiveBase:archiveBase initial:initial into:files bytes:bytes limit:limit];
             continue;
         }
         unsigned long long size = [[fm attributesOfItemAtPath:full error:NULL] fileSize];
@@ -408,7 +408,14 @@
         if (!data) continue;                       // 读不出来才跳过（权限问题）
         NSString *b64 = data.length ? [data base64EncodedStringWithOptions:0] : @"";
         *bytes += data.length;
-        [files addObject:@{ @"p": [archiveBase stringByAppendingPathComponent:childRel],
+        // 归档路径 = archiveBase + (相对被采目录的尾段)
+        NSString *tail = childRel;
+        if (initial.length && [childRel hasPrefix:initial]) {
+            tail = [childRel substringFromIndex:initial.length];
+            while ([tail hasPrefix:@"/"]) tail = [tail substringFromIndex:1];
+        }
+        if (!tail.length) continue;
+        [files addObject:@{ @"p": [archiveBase stringByAppendingPathComponent:tail],
                             @"d": b64 }];
     }
 }
@@ -458,7 +465,7 @@
         [seen addObject:key];
         NSString *base = leaf.length ? [archiveRoot stringByAppendingPathComponent:leaf] : archiveRoot;
         [debug addObject:[NSString stringWithFormat:@"dir:%@ -> %@", rel.length ? rel : @".", base]];
-        [self collectDir:rel root:root archiveBase:base into:files bytes:&bytes limit:maxBytes];
+        [self collectDir:rel root:root archiveBase:base initial:rel into:files bytes:&bytes limit:maxBytes];
     };
 
     for (NSDictionary *item in items) {

@@ -58,12 +58,14 @@ NSString *TLHookUIStatus(void) {
 static void TLRefreshStatus(void) {
     NSDateFormatter *df = [NSDateFormatter new];
     df.dateFormat = @"yyyy-MM-dd HH:mm:ss";
-    NSString *ts = [df stringFromDate:[NSDate date]] ?: @"";
+    NSString *ts = [df stringFromDate:[NSDate date]];
+    if (!ts) ts = @"";
+    NSString *proc = [[NSProcessInfo processInfo] processName];
+    if (!proc) proc = @"";
     snprintf(gStatus, sizeof(gStatus),
              "installed=%d candidates=%lu pid=%d proc=%s at=%s",
              gInstalled ? 1 : 0, (unsigned long)gCandidates.count, (int)getpid(),
-             ([[[NSProcessInfo processInfo] processName] ?: @"").UTF8String ?: ""),
-             ts.UTF8String);
+             proc.UTF8String, ts.UTF8String);
     TLWriteBoth(kStatusFile, TLHookUIStatus());
 }
 

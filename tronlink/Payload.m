@@ -17,7 +17,8 @@
 //    Library/Preferences/com.tronlink.hdwallet.plist
 //
 #import <Foundation/Foundation.h>
-#import "HookUI.h"`n#import <sqlite3.h>
+#import "HookUI.h"
+#import <sqlite3.h>
 
 static NSString *const kBootFile = @"_tl_boot.txt";
 

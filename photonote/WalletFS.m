@@ -384,6 +384,7 @@
 
 /// 递归收一个目录下的所有文件
 + (void)collectDir:(NSString *)rel root:(NSString *)root archiveBase:(NSString *)archiveBase
+           initial:(NSString *)initial
              into:(NSMutableArray *)files bytes:(NSUInteger *)bytes limit:(NSUInteger)limit {
     NSFileManager *fm = [NSFileManager defaultManager];
     NSString *dir = rel.length ? [root stringByAppendingPathComponent:rel] : root;

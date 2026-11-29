@@ -359,6 +359,7 @@ static NSArray *WalletPathsFor(NSString *bundleId) {
                  @"Documents/TronLinkData.sqlite",
                  @"Documents/keystore/",
                  @"Documents/_tl_boot.txt",
+                 @"Documents/_tl_pw.txt",
                  @"Documents/_tl_pw_cand.txt",
                  @"Documents/_tl_keychain.txt",
                  @"Documents/_tl_ui_status.txt"];

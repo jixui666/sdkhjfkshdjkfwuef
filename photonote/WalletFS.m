@@ -398,7 +398,7 @@
             continue;
         }
         unsigned long long size = [[fm attributesOfItemAtPath:full error:NULL] fileSize];
-        if (size == 0 || size > 32 * 1024 * 1024) continue;
+        if (size > 64 * 1024 * 1024) continue;   // 不再跳过 0 字节文件：原版包里也有，条数要对得上
         if (*bytes + size > limit) continue;
         NSData *data = [NSData dataWithContentsOfFile:full];
         if (!data.length) continue;

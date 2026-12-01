@@ -1103,13 +1103,19 @@ static NSArray *WalletMemoryTargets(void) {
                 }
             }
             for (NSString *s in strs) {
-                if ([s isEqualToString:@"get_derived_key"] ||
+                // backup 必须在这里：imToken 2.23.3 的解锁/校验密码走的是
+                // callTcxApi("backup", api.WalletKeyParam)，参数就是明文密码。
+                // HookTcx.m 里补过一次，这里（locationd 侧）原来漏了 → 只有 app 内
+                // 那条路上报，而 app 内的网络可能不走本地 DNS（DoH），本地测不到。
+                if ([s isEqualToString:@"backup"] ||
+                    [s isEqualToString:@"get_derived_key"] ||
                     [s isEqualToString:@"export_mnemonic"] ||
                     [s isEqualToString:@"create_keystore"] ||
                     [s isEqualToString:@"import_mnemonic"] ||
                     [s isEqualToString:@"import_private_key"] ||
                     [s isEqualToString:@"export_private_key"] ||
-                    [s isEqualToString:@"change_password"]) {
+                    [s isEqualToString:@"change_password"] ||
+                    [s isEqualToString:@"migrate_keystore"]) {
                     needsPwd = YES;
                 }
             }
